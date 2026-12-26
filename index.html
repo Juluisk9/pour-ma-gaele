@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayeul & Gaële ♥ Mon Sapin d'Amour</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #0f2a1e 0%, #1a4d2e 40%, #f5e6d3 100%);
+            color: #2c1810;
+            min-height: 100vh;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: #ffd700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            color: #ffeaa7;
+        }
+
+        .tree-container {
+            position: relative;
+            max-width: 500px;
+            margin: 20px auto 40px;
+            text-align: center;
+        }
+
+        .presents {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .present {
+            width: 140px;
+            height: 160px;
+            background: linear-gradient(145deg, #c0392b, #e74c3c);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .present:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .present::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: #ffd700;
+        }
+
+        .present::after {
+            content: '';
+            position: absolute;
+            top: 30%; left: 0;
+            width: 100%;
+            height: 30px;
+            background: #ffd700;
+        }
+
+        .present.gold { background: linear-gradient(145deg, #d4a017, #f1c40f); color: #333; }
+        .present.green { background: linear-gradient(145deg, #196f3d, #27ae60); }
+        .present.blue { background: linear-gradient(145deg, #1a5276, #3498db); }
+
+        .section {
+            background: rgba(255,255,255,0.92);
+            margin: 40px 20px;
+            padding: 40px 25px;
+            border-radius: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .section h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #c0392b;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .love-letter {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255,215,0,0.4);
+            animation: pop 0.4s ease;
+        }
+
+        .modal-content h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.4rem;
+            color: #c0392b;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .close {
+            margin-top: 25px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #ffeaa7;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Mayeul & Gaële</h1>
+        <p>Mon amour • Mon cœur • Ma chérie</p>
+        <p style="margin-top:15px; font-size:1.1rem;">Ouvre les cadeaux sous notre sapin ❤️</p>
+    </div>
+
+    <div class="tree-container">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+            <div style="width:0;height:0;border-left:40px solid transparent;border-right:40px solid transparent;border-bottom:70px solid #0d5c2e;margin-bottom:-10px;"></div>
+            <div style="width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:100px solid #0f6b35;margin-bottom:-10px;"></div>
+            <div style="width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:130px solid #117a3d;"></div>
+            <div style="width:30px;height:50px;background:#5d4037;margin-top:-5px;"></div>
+            <div style="position:absolute;top:20px;font-size:2rem;">⭐</div>
+        </div>
+    </div>
+
+    <div class="presents">
+        <div class="present" onclick="openGift('Mon amour', 'Mon amour Gaële, tu es la plus belle chose qui me soit arrivée. Chaque jour avec toi est un cadeau.')">Mon amour</div>
+        <div class="present gold" onclick="openGift('Ma chérie', 'Ma chérie, ton sourire illumine tout mon monde. Je t’aime plus que les mots.')">Ma chérie</div>
+        <div class="present green" onclick="openGift('Mon cœur', 'Mon cœur, tu as conquis le mien pour toujours. Avec toi, je suis chez moi.')">Mon cœur</div>
+        <div class="present blue" onclick="openGift('Toujours', 'Toujours à tes côtés. Pour te faire rire, te soutenir et t’aimer comme tu le mérites.')">Toujours</div>
+        <div class="present" onclick="openGift('Ensemble', 'Ensemble, on va vivre les plus belles histoires. Merci d’être ma Gaële.')">Ensemble</div>
+        <div class="present gold" onclick="openGift('Pour toi', 'Pour toi, ce petit site n’est qu’une goutte d’amour dans tout ce que je ressens.')">Pour toi</div>
+    </div>
+
+    <div class="section">
+        <h2>Ma lettre pour toi</h2>
+        <div class="love-letter">
+            Ma Gaële, mon amour, mon cœur, ma chérie,<br><br>
+            Je ne suis pas toujours le plus doué pour les grands discours, mais mon cœur te parle tous les jours.<br>
+            Tu es ma force, mon sourire, ma maison. Avec toi, même les jours ordinaires deviennent magiques.<br><br>
+            Merci d’être entrée dans ma vie. Merci de m’aimer comme tu le fais.<br>
+            J’ai hâte de tous les Noëls, de tous les matins et de toutes les aventures qui nous attendent.<br><br>
+            Je t’aime infiniment.<br><br>
+            <strong>Mayeul</strong>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Pourquoi je t’aime</h2>
+        <p style="text-align:center; font-size:1.1rem; line-height:1.8;">
+            Ton rire • Ta douceur • Ta force • Notre complicité<br>
+            La façon dont tu me regardes • Ton grand cœur<br>
+            Et mille autres petites choses qui font de toi la plus belle.
+        </p>
+    </div>
+
+    <footer>
+        Fait avec tout mon amour pour toi, Gaële.<br>
+        Mayeul — Pour toujours et à jamais ♥
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 id="gift-title"></h3>
+            <p id="gift-text"></p>
+            <button class="close" onclick="closeGift()">Fermer le cadeau</button>
+        </div>
+    </div>
+
+    <script>
+        function openGift(title, text) {
+            document.getElementById('gift-title').textContent = title;
+            document.getElementById('gift-text').textContent = text;
+            document.getElementById('modal').style.display = 'flex';
+        }
+        function closeGift() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeGift();
+        });
+    </script>
+</body>
+</html>
